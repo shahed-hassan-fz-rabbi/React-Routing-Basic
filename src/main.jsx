@@ -13,11 +13,11 @@ import Root from './components/Root/Root.jsx';
 import About from './pages/About.jsx';
 import Blog from './pages/Blog.jsx';
 import Home from './pages/Home.jsx';
+import UserDetails from './user/UserDetails.jsx';
 
-const router = createBrowserRouter(
-  [
 
-    {
+const router = createBrowserRouter([
+   {
       path: "/",
       element : <Root />,
       children: [
@@ -39,12 +39,18 @@ const router = createBrowserRouter(
           path : "blog",
           element: <Blog />
 
+        },
+
+        {
+          path : "user/:id",
+          element: <UserDetails />,
+          loader: ({ params }) => 
+            fetch(`https://jsonplaceholder.typicode.com/users/${params.id}`)
         }
       ]
 
     }
-  ]
-)
+])
 
 
 createRoot(document.getElementById('root')).render(
